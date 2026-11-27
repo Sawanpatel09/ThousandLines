@@ -1,4 +1,265 @@
-s = "00000000"
+items = [[6,2],[2,6],[3,4]]
+budget = 9
+t = []
+n = len(items)
+min_price = float('inf')
+for i in range(n+1):
+    list1 = []
+    for j in range(budget + 1):
+        list1.append(-1)
+    t.append(list1)
+copies = [0] * n
+for i in range(n):
+    min_price = min(min_price,items[i][1])
+    copy = 0
+    for j in range(n):
+        if i == j:
+            continue
+        else:
+            if items[j][0] % items[i][0] == 0:
+                copy += 1
+    copies[i] = copy
+
+for b in range(budget+1):
+    t[0][b] = b//min_price
+
+for i in range(1,n+1):
+    for b in range(0,budget+1):
+        price = items[i-1][1]
+        take = 0
+        if price <= b:
+            take = copies[i-1] + t[i-1][b-price]
+        skip = t[i-1][b]
+        t[i][b] = max(take,skip)
+print(t[n][budget])
+
+
+# def solve(n,budget, minprice, items, copies):
+#     if n == 0:
+#         return budget//minprice
+#     if t[n][budget] != -1:
+#         return t[n][budget]
+#
+#     take = 0
+#     price = items[n-1][1]
+#     if price <= budget:
+#         take = 1 + copies[n-1] + solve(n-1,budget-price, minprice,items, copies)
+#     skip = solve(n-1,budget, minprice,items, copies)
+#     a = max(take,skip)
+#     t[n][budget] = a
+#     return t[n][budget]
+#
+# for i in range(n):
+#     min_price = min(min_price,items[i][1])
+#     copy = 0
+#     for j in range(n):
+#         if i == j:
+#             continue
+#         else:
+#             if items[j][0] % items[i][0] == 0:
+#                 copy += 1
+#     copies[i] = copy
+# print(solve(n,budget,min_price,items,copies))
+
+
+
+
+
+
+'''n = 1
+compare = 10
+alice = False
+while compare <= n:
+    n = n - compare
+    compare -= 1
+    if alice == True:
+        alice = False
+    else:
+        alice = True
+print(alice)'''
+
+
+
+
+
+
+
+'''nums = [3,3,3]
+n = len(nums)
+base = max(nums) + 1
+result = n
+l = 1
+r = n
+mod = 10 ** 9 + 7
+def check(nums,size,base):
+    hash1 = {}
+    i = 0
+    j = 0
+    hash_cal = 0
+    p = base ** (size -1)
+    while j < len(nums):
+        hash_cal = ((hash_cal * base) + nums[j]) % mod
+        if j - i + 1 < size:
+            j += 1
+        else:
+            if hash_cal not in hash1:
+                hash1[hash_cal] = 1
+            else:
+                hash1[hash_cal] += 1
+                hash_cal = (hash_cal - (nums[i] * p) % mod + mod) % mod
+            i = i + 1
+            j = j + 1
+    for value in hash1.values():
+        if value == 1:
+            return True
+    return False
+
+while l <= r:
+    mid = (l + r)//2
+    if check(nums,mid,base):
+        print(mid)
+        result = mid
+        r = mid - 1
+    else:
+        l = mid + 1
+print(result)'''
+
+
+
+
+
+
+
+
+
+
+
+
+'''nums = [59,27,9,81,33]
+max1 = max(nums)
+nums.sort()
+nums1 = nums.copy()
+nums1[0] = max1
+nums1[1] = max1
+nums1.sort()
+ans1 = abs(nums1[0] - nums1[-1])
+nums2 = nums.copy()
+nums2[-1] = max1
+nums2[-2] = max1
+nums2.sort()
+ans2 = abs(nums2[0] - nums2[-1])
+nums3 = nums.copy()
+nums3[0] = max1
+nums3[-1] = max1
+nums3.sort()
+ans3 = abs(nums3[0] - nums3[-1])
+ans = min(ans1,ans2,ans3)
+print(ans)'''
+
+
+
+
+
+'''s = "00001111"
+ans = 0
+for i in range(0,len(s),2):
+    if s[i] != s[i+1]:
+        ans += 1
+print(ans)'''
+
+
+
+# count_zero = 0
+# count_one = 0
+# ans = 0
+# last = ""
+# for i in s:
+#     if i == "1":
+#         count_one += 1
+#     elif i == "0":
+#         count_zero += 1
+#     if last:
+#         if i == last:
+#             last = i
+#             # pass
+#         else:
+#             if i == "0":
+#                 if count_one % 2 != 0:
+#                     ans += 1
+#                 last = "1"
+#             else:
+#                 if count_zero % 2 != 0:
+#                     ans += 1
+#                 last = "0"
+#             count_zero = 0
+#             count_one = 0
+#     else:
+#         last = i
+#
+# print(ans)
+
+
+
+
+
+
+'''grid = [[1,1,1],
+        [1,1,1]]
+coloumsone = [0] * len(grid[0])
+rowsone = [0] * len(grid)
+for i in range(len(grid)):
+    count_one = 0
+    for j in range(len(grid[0])):
+        if grid[i][j] == 1:
+            count_one += 1
+    rowsone[i] = count_one
+for i in range(len(grid[0])):
+    count_one = 0
+    for j in range(len(grid)):
+        if grid[j][i] == 1:
+            count_one += 1
+    coloumsone[i] = count_one
+ans = [[0 for i in range(len(grid[0]))] for j in range(len(grid))]
+for i in range(len(ans)):
+    for j in range(len(ans[0])):
+        diff = rowsone[i] + coloumsone[j] - (len(grid) - rowsone[i]) - (len(grid[0]) - coloumsone[j])
+        ans[i][j] = diff
+print(rowsone,coloumsone)
+print(ans)
+# print(ans)'''
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''points = [[1,3],[3,3],[5 ,3],[2,2]]
+queries = [[2,3,1],[4,3,1],[1,1,2]]
+ans = []
+for i in range(len(queries)):
+    a = queries[i][0]
+    b = queries[i][1]
+    radius = queries[i][2]
+    count = 0
+    for item in points:
+        c = item[0]
+        d = item[1]
+        if a+radius >= c >= a - radius and b+radius <=
+print(ans)'''
+
+
+
+
+
+
+'''s = "00000000"
 k = 3
 while len(s) > k:
     count = 0
@@ -19,7 +280,7 @@ while len(s) > k:
         local += str(sum1)
     # print(local)
     s = local
-print(s)
+print(s)'''
 
 
 
