@@ -1,4 +1,35 @@
-items = [[6,2],[2,6],[3,4]]
+s = "abc"
+list1 = [s[0]]
+str1 = "abcdefghijklmnopqrstuvwxyz"
+hash1 = {}
+for i in range(len(str1)):
+    a = str1[i - 1]
+    if i == len(str1) - 1:
+        b = str1[0]
+    else:
+        b = str1[i+1]
+    hash1[str1[i]] = [a,b]
+# print(hash1)
+for i in range(1,len(s)):
+    if list1 and (hash1[s[i]][0] == list1[-1] or hash1[s[i]][1] == list1[-1]):
+        list1.pop()
+    elif list1 and (hash1[s[i]][0] == s[i] or hash1[s[i]][1] == s[i]):
+        pass
+    else:
+        list1.append(s[i])
+        # print(list1)
+print(list1)
+
+# print(hash1)
+
+
+
+
+
+
+
+
+'''items = [[6,2],[2,6],[3,4]]
 budget = 9
 t = []
 n = len(items)
@@ -31,7 +62,7 @@ for i in range(1,n+1):
             take = copies[i-1] + t[i-1][b-price]
         skip = t[i-1][b]
         t[i][b] = max(take,skip)
-print(t[n][budget])
+print(t[n][budget])'''
 
 
 # def solve(n,budget, minprice, items, copies):
