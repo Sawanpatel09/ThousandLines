@@ -1,4 +1,85 @@
-s = "abc"
+'''nums = [-5,7,0]
+for i in range(len(nums)):
+    nums[i] = abs(nums[i])
+nums.sort()
+a = nums[-1]
+b = nums[-2]
+c = 10 ** 5
+ans = a * b * c
+print(ans)
+'''
+
+
+
+
+
+
+'''hamsters = ".HH.H.H.H.."
+arr = []
+for i in range(len(hamsters)):
+    if hamsters[i] == "H":
+        arr.append(i)
+last_check  = False
+# print(arr)
+found = True
+ans = 0
+for i in range(1,len(arr)):
+    if arr[i] - arr[i - 1] == 2:
+        ans += 1
+        found = True
+        last_check = False
+    elif arr[i] - arr[i-1] < 2:
+        if found == False:
+            print(-1)
+            break
+        else:
+            found = False
+            if i == 1 and arr[i-1] != 0:
+                ans += 1
+            if i == 1 and arr[i-1] == 0:
+                print(-1)
+                break
+            if last_check == True:
+                ans += 1
+        last_check = False
+    else:
+        last_check = True
+        ans += 1
+        found = True
+print(ans)
+print(arr)
+if found == False and arr[-1] == len(hamsters) - 1:
+    print(-1)
+elif found == False:
+    ans += 1
+if last_check == True:
+    ans += 1
+print(ans)
+'''
+
+
+
+
+
+
+# hamsters = "H..H"
+# ans = 0
+# # i = 0
+# j = 0
+# last = 0
+# found = False
+
+
+
+
+
+
+
+
+
+
+
+'''s = "abc"
 list1 = [s[0]]
 str1 = "abcdefghijklmnopqrstuvwxyz"
 hash1 = {}
@@ -18,7 +99,7 @@ for i in range(1,len(s)):
     else:
         list1.append(s[i])
         # print(list1)
-print(list1)
+print(list1)'''
 
 # print(hash1)
 
