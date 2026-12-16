@@ -1,3 +1,56 @@
+nums = [1, 2, 3, 1, 2]
+n = len(nums)
+left = [1] * n
+right = [1] * n
+for i in range(1, n):
+    if nums[i - 1] <= nums[i]:
+        left[i] = left[i - 1] + 1
+for i in range(n - 2, -1, -1):
+    if nums[i] <= nums[i + 1]:
+        right[i] = right[i + 1] + 1
+ans = max(max(left), max(right))
+for i in range(n):
+    l = left[i - 1] if i > 0 else 0
+    r = right[i + 1] if i < n - 1 else 0
+    if i > 0:
+        ans = max(ans, l + 1)
+    if i < n - 1:
+        ans = max(ans, r + 1)
+    if i > 0 and i < n - 1 and nums[i - 1] <= nums[i + 1]:
+        ans = max(ans, l + 1 + r)
+print(min(ans, n))
+
+
+
+
+
+
+
+
+
+# used = False
+# prev = 0
+# max1 = 0
+# last_index = 0
+# a = 0
+# for i in range(len(nums)-1):
+#     if nums[i] > nums[i+1]:
+#         if prev < nums[i+1]:
+#             if used == False:
+#                 used = True
+#             max1 = max(max1,a + (i - last_index))
+#             a = i - last_index
+#         else:
+#             used = True
+#         last_index = i
+
+
+
+
+
+
+
+
 '''nums = [-5,7,0]
 for i in range(len(nums)):
     nums[i] = abs(nums[i])
