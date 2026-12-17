@@ -1,24 +1,108 @@
-nums = [1, 2, 3, 1, 2]
+nums = [1,2,6,7]
+result = 3
+len1 = 2
+
+for i in range(2,len(nums)):
+    if nums[i] - nums[i-1] == nums[i-1] - nums[i-2]:
+        len1 += 1
+    else:
+        len1 = 2
+    result = max(result,min(len(nums),len1 + 1))
+for i in range(1,len(nums)-1):
+    gap = nums[i+1] - nums[i-1]
+    if gap % 2 != 0:
+        continue
+    d = gap//2
+    if nums[i] - nums[i-1] == d:
+        continue
+    left = 1
+    for j in range(i-1,0,-1):
+        if nums[j] - nums[j-1] == d:
+            left += 1
+        else:
+            break
+    right = 1
+    for j in range(i+1,len(nums)-1):
+        if nums[j+1] - nums[j] == d:
+            right += 1
+        else:
+            break
+    result = max(result,left + 1 + right)
+print(result)
+
+
+
+
+
+
+
+
+'''nums = [1,2,6,7]
 n = len(nums)
-left = [1] * n
-right = [1] * n
-for i in range(1, n):
-    if nums[i - 1] <= nums[i]:
-        left[i] = left[i - 1] + 1
-for i in range(n - 2, -1, -1):
-    if nums[i] <= nums[i + 1]:
-        right[i] = right[i + 1] + 1
-ans = max(max(left), max(right))
+left = [[1,1] for i in range(n)]
+right = [[1,1] for i in range(n)]
+for i in range(1,n):
+    if nums[i-1] <= nums[i]:
+        left[i][1] = left[i-1][1] + 1
+    else:
+        left[i][0] = left[i-1][0] + 1
+for i in range(n-2,-1,-1):
+    if nums[i] <= nums[i+1]:
+        right[i][1] = right[i+1][1] + 1
+    else:
+        right[i][0] = right[i+1][0] + 1
+print(left,right)
+ans = 0
+for i in range(len(left)):
+    ans = max(ans, left[i][0],left[i][1])
+    ans = max(ans,right[i][1],right[i][0])
+# print(ans)
 for i in range(n):
-    l = left[i - 1] if i > 0 else 0
-    r = right[i + 1] if i < n - 1 else 0
+    l = left[i-1][0] if i > 0 else 0
+    m = left[i-1][1] if i > 0 else 0
+    n1 = right[i+1][0] if i < n-1 else 0
+    o = right[i+1][1] if i < n-1 else 0
+    a = l + n1
+    b = m + o
     if i > 0:
-        ans = max(ans, l + 1)
+        ans = max(ans, l + 1,m + 1)
     if i < n - 1:
-        ans = max(ans, r + 1)
+        ans = max(ans, n1 + 1, o + 1)
     if i > 0 and i < n - 1 and nums[i - 1] <= nums[i + 1]:
-        ans = max(ans, l + 1 + r)
-print(min(ans, n))
+        ans = max(ans, a + 1, b + 1)
+print(ans)
+
+print(left,right)'''
+
+
+
+
+
+
+
+
+
+# nums = [1, 2, 3, 1, 2]
+# n = len(nums)
+# left = [1] * n
+# right = [1] * n
+# for i in range(1, n):
+#     if nums[i - 1] <= nums[i]:
+#         left[i] = left[i - 1] + 1
+# for i in range(n - 2, -1, -1):
+#     if nums[i] <= nums[i + 1]:
+#         right[i] = right[i + 1] + 1
+# ans = max(max(left), max(right))
+# for i in range(n):
+#     l = left[i - 1] if i > 0 else 0
+#     r = right[i + 1] if i < n - 1 else 0
+#     if i > 0:
+#         ans = max(ans, l + 1)
+#     if i < n - 1:
+#         ans = max(ans, r + 1)
+#     if i > 0 and i < n - 1 and nums[i - 1] <= nums[i + 1]:
+#         ans = max(ans, l + 1 + r)
+# print(min(ans, n))
 
 
 
